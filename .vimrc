@@ -86,6 +86,11 @@ set colorcolumn=120
 set hlsearch
 
 set nowrap
+augroup markdown_wrap
+  autocmd!
+  autocmd BufEnter * if expand('%:e') ==# 'md' | setlocal wrap linebreak | else | setlocal nowrap | endif
+augroup END
+
 let g:Powerline_colorscheme='solarized256'
 
 syntax enable
