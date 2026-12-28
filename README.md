@@ -11,6 +11,17 @@ Consult the [tpm](https://github.com/tmux-plugins/tpm) readme.
 
 **Tip**: make symbolic link under `~`
 
+## Bash aliases
+
+```shell
+ln -s "$PWD/.bash_aliases" ~/.bash_aliases
+```
+
+| Alias | Function | Example |
+| --- | --- | --- |
+| `huh` | Start a chat with history | `huh` |
+| `huh "…"` | Answer once without saving the session | `huh "What is attention?"` |
+
 ## Git
 
 Global `.gitignore` file:
