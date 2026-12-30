@@ -1,0 +1,29 @@
+#!/bin/sh
+set -eu
+
+# Resolve the same packages as the managed Pi launcher. Otherwise pass through.
+root=$HOME/.pi/agent/install
+if [ ! -r "$root/current-version" ] || ! read -r version < "$root/current-version" ||
+   ! cd "$root/releases/$version"; then
+    exec cat
+fi
+
+# Chalk disables bold and underline when stdout goes to less.
+export FORCE_COLOR=1
+exec node --input-type=module -e '
+import { text } from "node:stream/consumers";
+import { Markdown } from "@earendil-works/pi-tui";
+import { SettingsManager, initTheme, getMarkdownTheme } from "@earendil-works/pi-coding-agent";
+
+const settings = SettingsManager.create("/tmp", undefined, { projectTrusted: false });
+initTheme(settings.getTheme());
+const theme = {
+    ...getMarkdownTheme(),
+    codeBlockIndent: settings.getCodeBlockIndent(),
+    showLinkUrls: settings.getShowLinkUrls(),
+};
+const answer = (await text(process.stdin)).trim();
+if (answer) {
+    const md = new Markdown(answer, settings.getOutputPad(), 0, theme);
+    console.log(md.render(Number(process.argv[1])).map(line => line.trimEnd()).join("\n"));
+}' "$1"

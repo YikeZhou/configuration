@@ -13,10 +13,12 @@ Consult the [tpm](https://github.com/tmux-plugins/tpm) readme.
 
 ## Shared Bash and Zsh aliases
 
-Link the shared file from the repository root:
+Link the shared file and Markdown renderer from the repository root:
 
 ```shell
 ln -s "$PWD/.bash_aliases" ~/.bash_aliases
+mkdir -p ~/.local/bin
+ln -s "$PWD/huh-md" ~/.local/bin/huh-md
 ```
 
 Add this line to both `~/.zshrc` and `~/.bashrc` if not already present:
@@ -41,6 +43,12 @@ Keep aliases and functions in `.bash_aliases` compatible with both shells.
 | --- | --- | --- |
 | `huh` | Start a chat with history | `huh` |
 | `huh "…"` | Answer once without saving the session | `huh "What is attention?"` |
+
+For terminal Markdown, put `~/.local/bin` on `PATH`. `huh-md` uses Node.js and
+Pi's managed installation under `~/.pi/agent/install`. `less -RFX` displays
+short answers directly and pages long answers (Space, `b`, `/` to search,
+`q` to quit without clearing the screen). Redirects and pipes keep the original
+Markdown, e.g. `huh "What is attention?" > answer.md`.
 
 ## Git
 
